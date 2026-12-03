@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Не попадаю — веб-синтезатор</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <div class="led"><div class="led-run" id="led"></div></div>
+
+  <h1 class="logo mis"><span class="mis-l" aria-hidden="true">не попадаю</span><span class="mis-b">не попадаю</span></h1>
+
+  <div class="deck">
+    <button class="key" id="play" aria-label="играть"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg></button>
+    <button class="key" id="stop" aria-label="стоп"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" fill="currentColor"/></svg></button>
+  </div>
+
+  <section class="screen" aria-label="экран караоке">
+    <div class="g-right"></div>
+    <div class="g-live" id="gLive"></div>
+    <div class="grain"></div>
+    <div class="screen-in">
+      <span class="chip" id="chip">ЭКРАН 01 / ОЦЕНКА ВКЛ / ТАКТ 1</span>
+      <canvas id="staff" width="1704" height="460"></canvas>
+      <div class="lyrics">
+        <div class="line"><span class="mis sung"><span class="mis-l" id="sungL" aria-hidden="true"></span><span class="mis-b" id="sung"></span></span><span class="rest" id="rest"></span></div>
+        <div class="next" id="next"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sticker" id="sticker"><div class="star" id="star"></div><span class="num" id="score">99</span><span class="cap">баллов</span></div>
+  <p class="verdict" id="verdict">идеально. как в оригинале</p>
+
+  <div class="songbook">
+    <span class="sb-head">ПЕСЕННИК / 4 ГОЛОСА / ОТОРВИ СВОЙ</span>
+    <div id="tickets"></div>
+  </div>
+
+  <section class="fader" aria-label="кто поёт">
+    <div class="f-labels"><span class="f-right">ПРАВИЛЬНО</span><span class="f-own">по-своему</span></div>
+    <div class="f-track">
+      <div class="ticks"></div>
+      <label class="sr" for="gesture">правильно или по-своему</label>
+      <input id="gesture" type="range" min="0" max="100" value="10">
+    </div>
+    <div class="f-btns">
+      <button class="key k-blue" id="toRight">[ слушаться машину ]</button>
+      <button class="key k-lime" id="toOwn">петь как могу</button>
+      <span class="hint">клавиши 1–8 — спеть ноту самой · пробел — старт/стоп</span>
+    </div>
+  </section>
+
+  <p class="thesis">мы всю жизнь поём чужие песни чуть мимо нот</p>
+
+  <nav class="scenes" id="scenes" aria-label="сцены"></nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
